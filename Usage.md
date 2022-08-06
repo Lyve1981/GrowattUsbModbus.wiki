@@ -17,7 +17,6 @@ The example below will request input registers 1000 - 1124:
 ```
 
 The ESP will respond with a message such as this upon success:
-``energy/gromodbus/response``
 ```
 {
   "status": "ok",
@@ -37,7 +36,6 @@ The ESP will respond with a message such as this upon success:
 ```
 
 In case of an error, an error response is returned:
-``energy/gromodbus/response``
 ```
 {
    "status":"error",
