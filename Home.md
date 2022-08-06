@@ -82,4 +82,4 @@ In case of an error, an error response is returned:
 # Compatibility
 
 The project has been created with compatibility in mind. The Arduino part does not make any assumptions about the data so as long as it is able to connect to the inverter via ModBus, it will work.
-Parsing / interpreting the sent data is up to you. Feel free to use my Node-RED flow as an example, proven to work with a Growatt SPH-5000TL3 BH.
+Parsing / interpreting the sent data is up to you. Feel free to use my [Node-RED flow](https://github.com/Lyve1981/GrowattUsbModbus/wiki/Node-RED-Example) as an example, proven to work with a Growatt SPH-5000TL3 BH.
