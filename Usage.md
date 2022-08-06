@@ -1,7 +1,13 @@
-As there are too many different inverters with varying ModBus registers, I kept this project generic. You can request register values via MQTT, the response will be a register => value map as json. Mapping these registers to useful values is on your own. I use Node-RED to do this, I'm gonna commit the Node-RED flow soon.
+##Commands
 
-The ESP communicates via MQTT in json format. Once you've installed everything, you can send an MQTT message to request a set of ModBus register from your Growatt inverter. Example:
-Publish to ``energy/gromodbus/request``
+# Request Input/Holding Registers
+
+Request the values for a range of ModBus registers. 
+``index`` is the zero-based index of the first register. 
+``count`` specified the number of register to retrieve.
+If ``command`` is **readinputregisters**, input registers are returned. Alternatively, **readholdingregisters** will return the values of holding registers instead.
+
+The example below will request input registers 1000 - 1124:
 ```
 {
    "command": "readinputregisters",
