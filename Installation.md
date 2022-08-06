@@ -1,6 +1,0 @@
-- Grab any ESP board with an CH340 USB <=> serial chip
-- Connect the ESP board to your computer via USB
-- Open this project in Arduino IDE and upload to your ESP board
-- Connect the ESP board to your Growatt inverter
-- Connect to the Wifi AP named ``GrowattUSB`` and adjust your Wifi Settings and MQTT settings
-- Wait until the LED flashes about two times per second.
