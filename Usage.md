@@ -1,6 +1,6 @@
-## Commands
+# Commands
 
-# Request Input/Holding Registers
+## Request Input/Holding Registers
 
 Request the values for a range of ModBus registers. 
 ``index`` is the zero-based index of the first register. 
