@@ -15,7 +15,7 @@ Benefits:
 
 # USB connection
 
-This project is heavily inspired by the ShineWifi-S firmwware replacement project: https://github.com/otti/Growatt_ShineWiFi-S
+This project is heavily inspired by the ShineWifi-S firmware replacement project: https://github.com/otti/Growatt_ShineWiFi-S
 
 Thanks a lot for giving **the** important hint that the USB connector is just a wrapper for RS232
 
