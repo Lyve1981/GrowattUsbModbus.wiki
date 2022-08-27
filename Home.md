@@ -78,6 +78,18 @@ In case of an error, an error response is returned:
    "timestamp":1227115
 }
 ```
+Writing to a holding register is now possible, too. **To be handled with care, only use if you absolutely know what you're doing!**
+
+To write value 0 to register 122, send the following message:
+```
+{
+   "command": "writeholdingregister",
+   "index": 122,
+   "value": 0
+}
+```
+
+The response is either an ok or an error response, similar to as described above.
 
 # Compatibility
 
