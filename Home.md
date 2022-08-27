@@ -30,7 +30,7 @@ What the Growatt Inverter wants to see on the USB port is a CH340 USB => Serial 
 - Connect to the Wifi AP named ``GrowattUSB`` and adjust your Wifi Settings and MQTT settings
 - Wait until the LED flashes about two times per second.
 
-Of course, you can also setup the Wifi connection before connecting the ESP to your inverter if preferred.
+Of course, you can also setup the Wifi connection before connecting the ESP to your inverter if preferred. Just power the ESP via any USB cable.
 
 # Usage
 
