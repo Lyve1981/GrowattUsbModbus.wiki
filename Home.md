@@ -40,6 +40,7 @@ The ESP communicates via MQTT in json format. Once you've installed everything, 
 ``energy/gromodbus/request``
 
 Responses will be sent on 
+
 ``energy/gromodbus/response``
 
 ## Reading Registers
