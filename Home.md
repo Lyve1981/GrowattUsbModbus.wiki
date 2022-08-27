@@ -37,6 +37,7 @@ Of course, you can also setup the Wifi connection before connecting the ESP to y
 As there are too many different inverters with varying ModBus registers, I kept this project generic. You can request register values via MQTT, the response will be a register => value map as json. Mapping these registers to useful values is on your own. I use Node-RED to do this, be sure to checkout my [Node-RED example](https://github.com/Lyve1981/GrowattUsbModbus/wiki/Node-RED-Example) flow.
 
 The ESP communicates via MQTT in json format. Once you've installed everything, you can send an MQTT messages to 
+
 ``energy/gromodbus/request``
 
 Responses will be sent on 
