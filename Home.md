@@ -34,8 +34,15 @@ What the Growatt Inverter wants to see on the USB port is a CH340 USB => Serial 
 
 As there are too many different inverters with varying ModBus registers, I kept this project generic. You can request register values via MQTT, the response will be a register => value map as json. Mapping these registers to useful values is on your own. I use Node-RED to do this, be sure to checkout my [Node-RED example](https://github.com/Lyve1981/GrowattUsbModbus/wiki/Node-RED-Example) flow.
 
-The ESP communicates via MQTT in json format. Once you've installed everything, you can send an MQTT message to request a set of ModBus register from your Growatt inverter. Example:
-Publish to ``energy/gromodbus/request``
+The ESP communicates via MQTT in json format. Once you've installed everything, you can send an MQTT messages to 
+``energy/gromodbus/request``
+
+Responses will be sent on 
+``energy/gromodbus/response``
+
+## Reading Registers
+
+Request a set of ModBus register from your Growatt inverter. Example:
 ```
 {
    "command": "readinputregisters",
@@ -44,8 +51,9 @@ Publish to ``energy/gromodbus/request``
 }
 ```
 
+You can use ``readinputregisters`` to read input registers or ``readholdingregisters`` to read holding registers.
+
 The ESP will respond with a message such as this upon success:
-``energy/gromodbus/response``
 ```
 {
   "status": "ok",
@@ -61,24 +69,35 @@ The ESP will respond with a message such as this upon success:
     ......
   ],
   "timestamp": 1151448
-}
+  "baud": 115200,
+  "rssi": -66,
+  "ssid": "YourWifiName",
+  "ip": "192.168.0.123"
+}}
 ```
 
 In case of an error, an error response is returned:
-``energy/gromodbus/response``
 ```
 {
-   "status":"error",
-   "request":{
-      "command":"readinputregisters",
-      "index":3093,
-      "count":3
-   },
-   "error":"Failed to read modbus registers, error code 1 - Modbus protocol illegal function exception.",
-   "timestamp":1227115
+  "status":"error",
+  "request":{
+     "command":"readinputregisters",
+     "index":3093,
+     "count":3
+  },
+  "error":"Failed to read modbus registers, error code 1 - Modbus protocol illegal function exception.",
+  "timestamp":1227115
+  "baud": 115200,
+  "rssi": -66,
+  "ssid": "YourWifiName",
+  "ip": "192.168.0.123"
 }
 ```
-Writing to a holding register is now possible, too. **To be handled with care, only use if you absolutely know what you're doing!**
+
+## Writing to Holding Registers
+
+Writing to a holding register is now possible, too. 
+**Only use if you absolutely know what you're doing!**
 
 To write value 0 to register 122, send the following message:
 ```
