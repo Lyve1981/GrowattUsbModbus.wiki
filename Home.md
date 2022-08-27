@@ -110,6 +110,33 @@ To write value 0 to register 122, send the following message:
 
 The response is either an ok or an error response, similar to as described above.
 
+## Response Description
+
+Every response contains the following data
+
+| Key | Description |
+| --- | ----------- |
+| ``status`` | either "ok" or "error" |
+| ``request`` | The incoming request which this response is a reply to |
+| ``timestamp`` | Always sent, milliseconds since boot of the device |
+| ``baud`` | Always sent, the baud rate at which the device is connected to the inverter. 0 if not connected |
+| ``rssi`` | Wifi connection signal strength |
+| ``ssid`` | The name of the Wifi that the device is connected to |
+| ``ip`` | The device ip address |
+
+Furthermore, the following data is optionally available and depends on the context
+
+| Key | Description |
+| --- | ----------- |
+| ``data`` | Array of register values if the request was a register read. Omitted otherwise |
+| ``error`` | Only sent if the status is "error", provides a human readable error description |
+
+# MQTT will topic
+
+The connection status of the device is published at 
+``energy/gromodbus/status``
+
+The status is either ``online`` or ``offline``
 # Compatibility
 
 The project has been created with compatibility in mind. The Arduino part does not make any assumptions about the data so as long as it is able to connect to the inverter via ModBus, it will work.
