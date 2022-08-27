@@ -30,6 +30,8 @@ What the Growatt Inverter wants to see on the USB port is a CH340 USB => Serial 
 - Connect to the Wifi AP named ``GrowattUSB`` and adjust your Wifi Settings and MQTT settings
 - Wait until the LED flashes about two times per second.
 
+Of course, you can also setup the Wifi connection before connecting the ESP to your inverter if preferred.
+
 # Usage
 
 As there are too many different inverters with varying ModBus registers, I kept this project generic. You can request register values via MQTT, the response will be a register => value map as json. Mapping these registers to useful values is on your own. I use Node-RED to do this, be sure to checkout my [Node-RED example](https://github.com/Lyve1981/GrowattUsbModbus/wiki/Node-RED-Example) flow.
