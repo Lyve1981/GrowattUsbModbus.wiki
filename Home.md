@@ -19,7 +19,7 @@ This project is heavily inspired by the ShineWifi-S firmware replacement project
 
 Thanks a lot for giving **the** important hint that the USB connector is just a wrapper for RS232
 
-What the Growatt Inverter wants to see on the USB port is a CH340 USB => Serial converter so this project is compatible with ESP devices that have such a serial interface, for example the NodeMCU Lolin V3, Wemos D1, etc
+What the Growatt Inverter wants to see on the USB port is a CH340 USB => Serial converter so this project is compatible with ESP devices that have such a serial interface, for example the NodeMCU Lolin V3, Wemos D1, ESP01, etc
 
 # Installation
 
